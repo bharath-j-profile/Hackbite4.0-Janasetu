@@ -1,0 +1,14 @@
+services:
+  db:
+    image: postgres:17-alpine
+    environment:
+      POSTGRES_USER: janasetu
+      POSTGRES_PASSWORD: ${PG_LOCAL_PASSWORD:-janasetu-local-development-only}
+      POSTGRES_DB: janasetu
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - janasetu-postgres:/var/lib/postgresql/data
+
+volumes:
+  janasetu-postgres:

@@ -1,0 +1,31 @@
+databases:
+  - name: janasetu-demo-db
+    databaseName: janasetu
+    user: janasetu
+    plan: free
+
+services:
+  - type: web
+    name: janasetu-demo
+    runtime: node
+    plan: free
+    # NODE_ENV=production is set for the service, so explicitly include dev
+    # dependencies (Vite/TypeScript) during the build.
+    buildCommand: npm ci --include=dev && npm run build
+    # Keep the web process online if the demo database is unavailable or has
+    # expired. In that case the public site loads and database-backed APIs show
+    # a service-unavailable response until PostgreSQL is restored.
+    startCommand: npm run db:migrate:prod; npm run db:seed-demo; npm start
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: janasetu-demo-db
+          property: connectionString
+      - key: DEMO_CITIZEN_PASSWORD
+        value: CitizenDemo!2026
+      - key: DEMO_GOV_PASSWORD
+        value: OfficialDemo!2026

@@ -1,0 +1,16 @@
+{
+  "id": "/",
+  "name": "JANASETU — Bridging Citizens. Connecting Governance.",
+  "short_name": "JANASETU",
+  "description": "Connect with civic services, report issues, and follow government updates.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#0b1020",
+  "theme_color": "#0b1020",
+  "icons": [
+    { "src": "/pwa-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/pwa-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" }
+  ]
+}
